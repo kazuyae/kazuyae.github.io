@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | Arizona State University</title>
+  <meta name="description" content="Personal academic website of Your Name, Assistant Professor at Arizona State University.">
+  <style>
+    :root {
+      --text: #1f2328;
+      --muted: #5c6370;
+      --accent: #8c1d40;      /* ASU maroon — change freely */
+      --line: #e5e7eb;
+      --bg: #ffffff;
+      --max: 1040px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ---------- Top navigation ---------- */
+    header {
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(6px); z-index: 10;
+    }
+    .nav {
+      max-width: var(--max); margin: 0 auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .nav .site-name { font-weight: 700; color: var(--text); font-size: 1.05rem; }
+    .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+    .nav ul a { color: var(--muted); font-size: .95rem; }
+    .nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+    /* ---------- Layout ---------- */
+    .wrap {
+      max-width: var(--max); margin: 0 auto; padding: 40px 24px 64px;
+      display: grid; grid-template-columns: 260px 1fr; gap: 48px;
+    }
+    @media (max-width: 760px) {
+      .wrap { grid-template-columns: 1fr; gap: 24px; }
+      aside { text-align: center; }
+      aside .links { justify-content: center; }
+    }
+
+    /* ---------- Sidebar profile ---------- */
+    aside { position: relative; }
+    .profile { position: sticky; top: 90px; }
+    .photo {
+      width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
+      display: block; margin: 0 auto 16px; background: #f1f1f1;
+    }
+    /* Placeholder shown until you add assets/img/profile.jpg */
+    .photo-placeholder {
+      width: 200px; height: 200px; border-radius: 50%; margin: 0 auto 16px;
+      background: #f3e8ec; color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 700;
+    }
+    aside h1 { font-size: 1.5rem; margin: 0 0 4px; line-height: 1.3; }
+    aside .position { color: var(--muted); margin: 0 0 16px; font-size: .95rem; }
+    .links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 760px) { .links { flex-direction: row; flex-wrap: wrap; gap: 14px; } }
+    .links a { font-size: .95rem; }
+
+    /* ---------- Main content ---------- */
+    section { margin-bottom: 48px; scroll-margin-top: 80px; }
+    h2 {
+      font-size: 1.3rem; margin: 0 0 16px; padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent); display: inline-block;
+    }
+    h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+
+    .news { list-style: none; padding: 0; margin: 0; }
+    .news li { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .news .date { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+
+    .pubs { list-style: none; padding: 0; margin: 0; }
+    .pubs li { margin-bottom: 18px; }
+    .pubs .title { font-weight: 600; }
+    .pubs .authors, .pubs .venue { display: block; font-size: .95rem; }
+    .pubs .venue { color: var(--muted); font-style: italic; }
+    .pubs .me { font-weight: 600; text-decoration: underline; }
+    .tags a {
+      display: inline-block; font-size: .8rem; border: 1px solid var(--accent);
+      border-radius: 4px; padding: 0 6px; margin-right: 6px; margin-top: 4px;
+    }
+    .tags a:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+    .teaching { padding-left: 20px; margin: 0; }
+    .teaching li { margin-bottom: 6px; }
+    .teaching .term { color: var(--muted); }
+
+    .callout {
+      background: #faf6f7; border-left: 4px solid var(--accent);
+      padding: 12px 16px; border-radius: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line); text-align: center;
+      color: var(--muted); font-size: .85rem; padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a class="site-name" href="#">Your Name</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="wrap">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside>
+      <div class="profile">
+        <!-- Replace the placeholder with your photo:
+             <img class="photo" src="assets/img/profile.jpg" alt="Your Name"> -->
+        <div class="photo-placeholder" aria-hidden="true">YN</div>
+
+        <h1>Your Name</h1>
+        <p class="position">
+          Assistant Professor<br>
+          School of XXXX<br>
+          Arizona State University
+        </p>
+
+        <ul class="links">
+          <li><a href="assets/CV.pdf">CV</a></li>
+          <li><a href="mailto:yourname@asu.edu">Email</a></li>
+          <li><a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a></li>
+          <li><a href="https://github.com/yourusername">GitHub</a></li>
+          <li><a href="https://search.asu.edu/profile/XXXXXXX">ASU Profile</a></li>
+          <li><a href="https://your-lab.github.io">Lab Website</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ===================== MAIN ===================== -->
+    <main>
+
+      <section id="about">
+        <h2>About</h2>
+        <p>
+          Hi! I'm an Assistant Professor in the
+          <a href="https://example.asu.edu">School of XXXX</a> at Arizona State University,
+          where I direct the <a href="https://your-lab.github.io">XXXX Lab</a>.
+          My research focuses on <strong>[one-sentence summary of your research]</strong>.
+        </p>
+        <p>
+          In particular, I study [topic A], [topic B], and [topic C], with applications to [application area].
+        </p>
+        <p>
+          Prior to joining ASU, I was a [Postdoc / Researcher] at [Institution].
+          I received my Ph.D. in [Field] from [University].
+        </p>
+        <p class="callout">
+          <strong>Prospective students:</strong> I am looking for motivated Ph.D. students to join my group.
+          Please see <a href="https://your-lab.github.io/join">this page</a> before reaching out.
+        </p>
+      </section>
+
+      <section id="news">
+        <h2>News</h2>
+        <ul class="news">
+          <li><span class="date">2026-08</span><span>Joined <a href="https://www.asu.edu">Arizona State University</a> as an Assistant Professor.</span></li>
+          <li><span class="date">2026-05</span><span>Paper accepted to <em>[Conference 2026]</em>.</span></li>
+          <li><span class="date">2026-01</span><span>Gave an invited talk at [Venue].</span></li>
+        </ul>
+      </section>
+
+      <section id="publications">
+        <h2>Selected Publications</h2>
+        <p>For a full list, see my <a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a> page.</p>
+
+        <h3>2026</h3>
+        <ul class="pubs">
+          <li>
+            <span class="title">Title of Your Paper Goes Here</span>
+            <span class="authors"><span class="me">Y. Name</span>, A. Coauthor, B. Coauthor</span>
+            <span class="venue">Conference / Journal Name, 2026</span>
+            <span class="tags">
+              <a href="#">PDF</a><a href="#">arXiv</a><a href="#">Code</a><a href="#">Video</a>
+            </span>
+          </li>
+        </ul>
+
+        <h3>2025</h3>
+        <ul class="pubs">
+          <li>
+            <span class="title">Another Paper Title</span>
+            <span class="authors">A. Coauthor, <span class="me">Y. Name</span>, C. Coauthor</span>
+            <span class="venue">Journal Name, vol. X, no. Y, 2025</span>
+            <span class="tags">
+              <a href="#">PDF</a><a href="#">DOI</a>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="teaching">
+        <h2>Teaching</h2>
+        <h3>Arizona State University</h3>
+        <ul class="teaching">
+          <li>XXX 123: Course Title <span class="term">(Spring 2027)</span></li>
+          <li>XXX 456: Course Title <span class="term">(Fall 2026)</span></li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>
+          Email: <a href="mailto:yourname@asu.edu">yourname@asu.edu</a><br>
+          Office: [Building] [Room], Tempe Campus<br>
+          Arizona State University, Tempe, AZ 85287
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    &copy; <span id="year">2026</span> Your Name &middot; Hosted on GitHub Pages
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
